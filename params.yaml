@@ -3,5 +3,5 @@ split:
   random_state: 42
 
 model:
-  C: 0.1
+  C: 1.0
   max_iter: 1000

@@ -45,14 +45,14 @@ stages:
       size: 1508
     params:
       params.yaml:
-        model.C: 0.1
+        model.C: 1.0
         model.max_iter: 1000
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 12e3f92c598b87e4393a4aa751c4c57f
-      size: 2113
+      md5: ea7d33097949c496db647c91d6b23a13
+      size: 2105
     - path: reports/metrics.json
       hash: md5
-      md5: ad366bd5441d3668db72faf8936e4904
+      md5: 53513d3fe20495b1b060bb995b2e83ce
       size: 75
