@@ -1,0 +1,32 @@
+stages:
+  extract:
+    cmd: '".venv/Scripts/python.exe" src/prepare.py'
+    deps:
+      - src/prepare.py
+    outs:
+      - data/raw/breast_cancer.csv
+
+  preprocess:
+    cmd: '".venv/Scripts/python.exe" src/train.py'
+    deps:
+      - src/train.py
+      - data/raw/breast_cancer.csv
+    params:
+      - split.test_size
+      - split.random_state
+    outs:
+      - data/prepared/dataset.joblib
+
+  train:
+    cmd: '".venv/Scripts/python.exe" src/evaluate.py'
+    deps:
+      - src/evaluate.py
+      - data/prepared/dataset.joblib
+    params:
+      - model.C
+      - model.max_iter
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: true

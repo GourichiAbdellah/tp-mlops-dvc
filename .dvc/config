@@ -1,0 +1,5 @@
+[core]
+    remote = azureblob
+['remote "azureblob"']
+    url = azure://dvcstore/breast-cancer
+    account_name = stdvcb2668735743548e5
