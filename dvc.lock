@@ -3,26 +3,30 @@ stages:
   extract:
     cmd: '".venv/Scripts/python.exe" src/prepare.py'
     deps:
-    - path: src/prepare.py
-      hash: md5
-      md5: e40a7acfc8cdf58cb6fd6a959189df83
-      size: 556
-    outs:
     - path: data/raw/breast_cancer.csv
       hash: md5
       md5: 5afc23b9622f8f9ffa60824f4e97d0d5
       size: 121385
+    - path: src/prepare.py
+      hash: md5
+      md5: 0b2731e38eaed32a825fb78609edc603
+      size: 651
+    outs:
+    - path: data/extracted/dataset.joblib
+      hash: md5
+      md5: a2bfb615a8ae0637cbb4af48c585574a
+      size: 72800
   preprocess:
     cmd: '".venv/Scripts/python.exe" src/train.py'
     deps:
-    - path: data/raw/breast_cancer.csv
+    - path: data/extracted/dataset.joblib
       hash: md5
-      md5: 5afc23b9622f8f9ffa60824f4e97d0d5
-      size: 121385
+      md5: a2bfb615a8ae0637cbb4af48c585574a
+      size: 72800
     - path: src/train.py
       hash: md5
-      md5: 9b38e1e3e82180a636732a4db4b9522d
-      size: 1313
+      md5: fd773bbeb2fb57aff462fa4dbde29aa4
+      size: 1300
     params:
       params.yaml:
         split.random_state: 42
@@ -30,15 +34,15 @@ stages:
     outs:
     - path: data/prepared/dataset.joblib
       hash: md5
-      md5: 2a56791b359d1c766a6a23a252db9979
-      size: 126512
+      md5: 24d285a89d5401ddfbeb1e62143584d0
+      size: 126511
   train:
     cmd: '".venv/Scripts/python.exe" src/evaluate.py'
     deps:
     - path: data/prepared/dataset.joblib
       hash: md5
-      md5: 2a56791b359d1c766a6a23a252db9979
-      size: 126512
+      md5: 24d285a89d5401ddfbeb1e62143584d0
+      size: 126511
     - path: src/evaluate.py
       hash: md5
       md5: faf816b392020dd4bc6c68181ee27843
@@ -50,8 +54,8 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: ea7d33097949c496db647c91d6b23a13
-      size: 2105
+      md5: ba3efe786a328cfd68527df2fe0af21e
+      size: 2102
     - path: reports/metrics.json
       hash: md5
       md5: 53513d3fe20495b1b060bb995b2e83ce

@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import joblib
-import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -14,9 +13,9 @@ def main():
     with (ROOT / "params.yaml").open(encoding="utf-8") as stream:
         params = yaml.safe_load(stream)
 
-    data = pd.read_csv(ROOT / "data" / "raw" / "breast_cancer.csv")
-    features = data.drop(columns="target")
-    labels = data["target"]
+    extracted = joblib.load(ROOT / "data" / "extracted" / "dataset.joblib")
+    features = extracted["features"]
+    labels = extracted["labels"]
     x_train, x_test, y_train, y_test = train_test_split(
         features,
         labels,

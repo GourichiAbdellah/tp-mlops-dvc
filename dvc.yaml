@@ -3,14 +3,15 @@ stages:
     cmd: '".venv/Scripts/python.exe" src/prepare.py'
     deps:
       - src/prepare.py
-    outs:
       - data/raw/breast_cancer.csv
+    outs:
+      - data/extracted/dataset.joblib
 
   preprocess:
     cmd: '".venv/Scripts/python.exe" src/train.py'
     deps:
       - src/train.py
-      - data/raw/breast_cancer.csv
+      - data/extracted/dataset.joblib
     params:
       - split.test_size
       - split.random_state
