@@ -17,16 +17,16 @@ stages:
       md5: 85f53aa04cb127101f705468fa2c22ab
       size: 64880
   preprocess:
-    cmd: '".venv/Scripts/python.exe" src/train.py'
+    cmd: '".venv/Scripts/python.exe" src/preprocess.py'
     deps:
     - path: data/extracted/dataset.joblib
       hash: md5
       md5: 85f53aa04cb127101f705468fa2c22ab
       size: 64880
-    - path: src/train.py
+    - path: src/preprocess.py
       hash: md5
-      md5: fd773bbeb2fb57aff462fa4dbde29aa4
-      size: 1300
+      md5: ce17965e6c812e08e7f3500e4203e7af
+      size: 1344
     params:
       params.yaml:
         split.random_state: 42
@@ -37,20 +37,26 @@ stages:
       md5: 0318d5d7ce186dba77041bd3f2f083da
       size: 111957
   train:
-    cmd: '".venv/Scripts/python.exe" src/evaluate.py'
+    cmd: '".venv/Scripts/python.exe" src/train.py'
     deps:
     - path: data/prepared/dataset.joblib
       hash: md5
       md5: 0318d5d7ce186dba77041bd3f2f083da
       size: 111957
-    - path: src/evaluate.py
+    - path: data/raw/breast_cancer.csv
       hash: md5
-      md5: faf816b392020dd4bc6c68181ee27843
-      size: 1508
+      md5: ad1cbc8a231aeaeda7b9c09b5ca12b55
+      size: 106653
+    - path: src/train.py
+      hash: md5
+      md5: b998111b8a129fad18c6cfa13a9146ed
+      size: 4426
     params:
       params.yaml:
         model.C: 1.0
         model.max_iter: 1000
+        split.random_state: 42
+        split.test_size: 0.2
     outs:
     - path: models/model.joblib
       hash: md5
