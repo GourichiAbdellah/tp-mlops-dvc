@@ -8,9 +8,9 @@ stages:
       - data/extracted/dataset.joblib
 
   preprocess:
-    cmd: '".venv/Scripts/python.exe" src/train.py'
+    cmd: '".venv/Scripts/python.exe" src/preprocess.py'
     deps:
-      - src/train.py
+      - src/preprocess.py
       - data/extracted/dataset.joblib
     params:
       - split.test_size
@@ -19,11 +19,14 @@ stages:
       - data/prepared/dataset.joblib
 
   train:
-    cmd: '".venv/Scripts/python.exe" src/evaluate.py'
+    cmd: '".venv/Scripts/python.exe" src/train.py'
     deps:
-      - src/evaluate.py
+      - src/train.py
       - data/prepared/dataset.joblib
+      - data/raw/breast_cancer.csv
     params:
+      - split.test_size
+      - split.random_state
       - model.C
       - model.max_iter
     outs:
