@@ -53,16 +53,16 @@ stages:
       size: 4426
     params:
       params.yaml:
-        model.C: 1.0
+        model.C: 0.1
         model.max_iter: 1000
         split.random_state: 42
         split.test_size: 0.2
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: ba3efe786a328cfd68527df2fe0af21e
-      size: 2102
+      md5: 751ea6ad9b4ea7c710e675aeb0fead0d
+      size: 2109
     - path: reports/metrics.json
       hash: md5
-      md5: 53513d3fe20495b1b060bb995b2e83ce
+      md5: ad366bd5441d3668db72faf8936e4904
       size: 75

@@ -1,0 +1,5 @@
+outs:
+- md5: 76406ee9c926d13650636fe3b6d249d6
+  size: 2584
+  hash: md5
+  path: batch_today.csv
